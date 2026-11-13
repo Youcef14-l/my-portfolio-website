@@ -16,6 +16,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   return (
     <header className="site-header">
+      <div className="scroll-progress" aria-hidden="true" />
       <a className="brand" href="#top" aria-label="Larbi Youcef, home">
         <span className="brand-mark">LY</span><span className="brand-divider">//</span><span className="brand-year">26</span>
         <span className="availability"><i /> AVAILABLE FOR SELECT ROLES</span>
@@ -78,7 +79,18 @@ const projectCards = [
 function Projects() {
   return <section className="section projects-section reveal" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
     <div className="section-heading-row"><h2>Built for<br /><span>the real world.</span></h2><p>A selection of the problems I like to solve—<br />from first sketch to production-ready system.</p></div>
-    <div className="project-grid">{projectCards.map((project) => <article className={`project-card ${project.tone}`} key={project.id}>
+    <div className="project-grid">{projectCards.map((project) => <article className={`project-card ${project.tone}`} key={project.id} onPointerMove={event => {
+      const bounds = event.currentTarget.getBoundingClientRect()
+      const x = (event.clientX - bounds.left) / bounds.width
+      const y = (event.clientY - bounds.top) / bounds.height
+      event.currentTarget.style.setProperty('--pointer-x', `${x * 100}%`)
+      event.currentTarget.style.setProperty('--pointer-y', `${y * 100}%`)
+      event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * 4}deg`)
+      event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * 4}deg`)
+    }} onPointerLeave={event => {
+      event.currentTarget.style.setProperty('--tilt-x', '0deg')
+      event.currentTarget.style.setProperty('--tilt-y', '0deg')
+    }}>
       <div className="project-art"><span className="project-art-index">/ {project.id}</span><span className="project-art-mark">{project.mark}</span><span className="project-art-caption">{project.type}</span></div>
       <div className="project-details"><div className="project-title-row"><h3>{project.name}</h3><span>↗</span></div><p>{project.text}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     </article>)}</div>
@@ -90,16 +102,48 @@ export default function Portfolio() {
   useEffect(() => {
     const sections = document.querySelectorAll('.reveal')
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const main = document.querySelector('main')
+    let frame = 0
 
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    const updateScrollProgress = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
+        const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
+        document.documentElement.style.setProperty('--scroll-progress', String(progress))
+      })
+    }
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true })
+    updateScrollProgress()
+
+    if (prefersReducedMotion) {
       sections.forEach(section => section.classList.add('is-visible'))
-      return
+      return () => {
+        window.removeEventListener('scroll', updateScrollProgress)
+        cancelAnimationFrame(frame)
+      }
+    }
+
+    main?.classList.add('page-ready')
+
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach(section => section.classList.add('is-visible'))
+      return () => {
+        window.removeEventListener('scroll', updateScrollProgress)
+        main?.classList.remove('page-ready')
+      }
     }
 
     document.documentElement.classList.add('motion-ready')
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          const revealItems = entry.target.querySelectorAll<HTMLElement>('.section-label, .about-layout, .stats-strip, .section-heading-row, .project-grid, .project-note, .stack-layout, .timeline-layout, .contact-top, .contact-section h2, .contact-bottom')
+          revealItems.forEach((item, index) => {
+            item.classList.add('reveal-child')
+            item.style.setProperty('--reveal-index', String(index))
+          })
           entry.target.classList.add('is-visible')
           observer.unobserve(entry.target)
         }
@@ -108,8 +152,11 @@ export default function Portfolio() {
 
     sections.forEach(section => observer.observe(section))
     return () => {
+      window.removeEventListener('scroll', updateScrollProgress)
+      cancelAnimationFrame(frame)
       observer.disconnect()
       document.documentElement.classList.remove('motion-ready')
+      main?.classList.remove('page-ready')
     }
   }, [])
 
