@@ -195,3 +195,45 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .skill-track, .terminal-card::before, .terminal-live b, .terminal-orbit i, .project-art::after { animation: none !important; }
 }
+
+@media (max-width: 760px) {
+  .site-header { padding-inline: 22px; }
+  .mobile-menu { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #343439; background: transparent; color: var(--foreground); }
+  .mobile-menu svg { width: 17px; }
+  .main-nav { position: absolute; top: calc(100% - 1px); left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 10px 22px 18px; border-bottom: 1px solid #333338; background: #09090b; }
+  .main-nav.is-open { display: flex; flex-direction: column; }
+  .main-nav > a:not(.nav-cta) { padding: 13px 0; border-bottom: 1px solid #222226; font-size: 10px; }
+  .main-nav .nav-cta { justify-content: center; margin-top: 12px; }
+  .hero { min-height: auto; background-image: linear-gradient(to right, transparent calc(50% - .5px), #1f1f23 50%, transparent calc(50% + .5px)); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-top: 54px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(64px, 14vw, 105px); }
+  .role-line { flex-wrap: wrap; row-gap: 8px; }
+  .hero-visual { width: min(100%, 560px); min-width: 0; margin-inline: auto; }
+  .hero-visual::before { right: 0; left: 0; }
+  .hero-bottom { left: 22px; right: 22px; }
+  .about-layout, .stack-layout, .timeline-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-heading-row { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-card-featured { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+  .project-card-featured .project-art { min-width: 0; }
+  .contact-section h2 { font-size: clamp(58px, 10vw, 88px); }
+}
+
+@media (max-width: 640px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card-featured { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .page-wrap { padding-inline: 18px; }
+  .hero h1 { font-size: clamp(54px, 16vw, 68px); }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-bottom { left: 18px; right: 18px; }
+  .stack-row { grid-template-columns: 22px 76px minmax(0, 1fr); gap: 6px; padding-block: 10px; }
+  .stack-row > b { display: none; }
+  .stack-row > strong { font-size: 7px; letter-spacing: .02em; }
+  .stack-row > div { font-size: 8px; line-height: 1.7; }
+  .contact-email { max-width: 100%; font-size: clamp(12px, 4vw, 16px); overflow-wrap: anywhere; }
+  .site-footer { flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+}
