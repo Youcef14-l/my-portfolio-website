@@ -111,10 +111,12 @@ const projectCards = [
   { id: '03', name: 'Interface engineering', type: 'FRONT-END SYSTEMS', text: 'Responsive, accessible interfaces engineered with the same care as the systems behind them.', tags: ['NEXT.JS', 'TYPESCRIPT', 'UI'], tone: 'project-paper', mark: 'LY' },
 ]
 
+const skillTicker = ['REACT', 'NEXT.JS', 'TYPESCRIPT', 'NODE.JS', 'POSTGRESQL', 'SUPABASE', 'SYSTEM DESIGN', 'AI INTEGRATION', 'CSS']
+
 function Projects() {
   return <section className="section projects-section reveal" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
     <div className="section-heading-row"><h2>Built for<br /><span>the real world.</span></h2><p>A selection of the problems I like to solve—<br />from first sketch to production-ready system.</p></div>
-    <div className="project-grid">{projectCards.map((project) => <article className={`project-card ${project.tone}`} key={project.id} onPointerMove={event => updatePointerEffect(event, 4)} onPointerLeave={resetPointerTilt}>
+    <div className="project-grid">{projectCards.map((project) => <article className={`project-card ${project.tone}${project.id === '01' ? ' project-card-featured' : ''}`} key={project.id} onPointerMove={event => updatePointerEffect(event, 4)} onPointerLeave={resetPointerTilt}>
       <div className="project-art"><span className="project-art-index">/ {project.id}</span><span className="project-art-mark">{project.mark}</span><span className="project-art-caption">{project.type}</span></div>
       <div className="project-details"><div className="project-title-row"><h3>{project.name}</h3><span>↗</span></div><p>{project.text}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     </article>)}</div>
@@ -213,6 +215,7 @@ export default function Portfolio() {
       <section className="section stack-section page-wrap reveal" id="stack"><SectionLabel number="03 / TOOLS OF THE TRADE">STACK</SectionLabel>
         <div className="stack-layout"><h2>Right tool.<br /><span>Right reason.</span></h2><div className="stack-content"><p className="stack-lead">A considered toolkit for taking ideas from interface to infrastructure.</p>
           <div className="stack-list"><div className="stack-row"><span>01</span><strong>FRONT-END</strong><div>React <i /> Next.js <i /> TypeScript <i /> CSS</div><b>↗</b></div><div className="stack-row"><span>02</span><strong>BACK-END</strong><div>Node.js <i /> REST APIs <i /> PostgreSQL</div><b>↗</b></div><div className="stack-row"><span>03</span><strong>PLATFORM</strong><div>Supabase <i /> Git <i /> Vercel</div><b>↗</b></div><div className="stack-row"><span>04</span><strong>EXPLORING</strong><div>AI integration <i /> System design</div><b>↗</b></div></div>
+          <div className="skill-marquee" aria-hidden="true"><div className="skill-track"><div className="skill-group">{skillTicker.map(skill => <span key={skill}>{skill}</span>)}</div><div className="skill-group">{skillTicker.map(skill => <span key={skill}>{skill}</span>)}</div></div></div>
         </div></div>
       </section>
 
