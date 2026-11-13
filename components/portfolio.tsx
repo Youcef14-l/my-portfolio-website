@@ -76,7 +76,7 @@ const projectCards = [
 ]
 
 function Projects() {
-  return <section className="section projects-section" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
+  return <section className="section projects-section reveal" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
     <div className="section-heading-row"><h2>Built for<br /><span>the real world.</span></h2><p>A selection of the problems I like to solve—<br />from first sketch to production-ready system.</p></div>
     <div className="project-grid">{projectCards.map((project) => <article className={`project-card ${project.tone}`} key={project.id}>
       <div className="project-art"><span className="project-art-index">/ {project.id}</span><span className="project-art-mark">{project.mark}</span><span className="project-art-caption">{project.type}</span></div>
@@ -87,13 +87,30 @@ function Projects() {
 }
 
 export default function Portfolio() {
-  const [roleIndex, setRoleIndex] = useState(0)
-  const roles = ['FULL-STACK DEVELOPER', 'SOFTWARE ENGINEER', 'SYSTEMS & AI']
   useEffect(() => {
-    const timer = window.setInterval(() => setRoleIndex(index => (index + 1) % roles.length), 2600)
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible') }), { threshold: 0.12 })
-    document.querySelectorAll('.reveal').forEach(element => observer.observe(element))
-    return () => { window.clearInterval(timer); observer.disconnect() }
+    const sections = document.querySelectorAll('.reveal')
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      sections.forEach(section => section.classList.add('is-visible'))
+      return
+    }
+
+    document.documentElement.classList.add('motion-ready')
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' })
+
+    sections.forEach(section => observer.observe(section))
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('motion-ready')
+    }
   }, [])
 
   return <>
@@ -104,7 +121,7 @@ export default function Portfolio() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> PORTFOLIO / 2026 <span className="eyebrow-index">01 — 05</span></div>
             <h1>LARBI<br /><span>YOUCEF</span><b className="hero-period">.</b></h1>
-            <div className="role-line"><span className="role-pulse" /><span className="role-current" key={roleIndex}>{roles[roleIndex]}</span><span className="role-slash">/ 03</span></div>
+            <div className="role-line"><span className="role-pulse" /><span className="role-current">FULL-STACK DEVELOPER</span><span className="role-slash">/ SOFTWARE ENGINEERING · SYSTEMS &amp; AI</span></div>
             <p className="hero-intro">I engineer <em>complete, scalable</em> web solutions— from crisp front-end interfaces to optimized back-end systems.</p>
             <p className="hero-bio">Computer Science graduate and Master&apos;s student in Software Engineering at Ibn Khaldoun University. Focused on system architecture, thoughtful products, and AI integration.</p>
             <div className="hero-actions"><a className="button-primary" href="#projects">EXPLORE WORK <ArrowDown size={15} /></a><a className="button-secondary" href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer"><Code2 size={15} /> GITHUB <ArrowUpRight size={14} /></a></div>
