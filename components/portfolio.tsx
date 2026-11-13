@@ -12,6 +12,41 @@ const navItems = [
   ['05.', 'Contact', '#contact'],
 ]
 
+function updatePointerEffect(event: React.PointerEvent<HTMLElement>, tiltStrength = 0) {
+  if (event.pointerType !== 'mouse') return
+
+  const bounds = event.currentTarget.getBoundingClientRect()
+  const x = (event.clientX - bounds.left) / bounds.width
+  const y = (event.clientY - bounds.top) / bounds.height
+  event.currentTarget.style.setProperty('--pointer-x', `${x * 100}%`)
+  event.currentTarget.style.setProperty('--pointer-y', `${y * 100}%`)
+
+  if (tiltStrength) {
+    event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * tiltStrength}deg`)
+    event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * tiltStrength}deg`)
+  }
+}
+
+function resetPointerTilt(event: React.PointerEvent<HTMLElement>) {
+  event.currentTarget.style.setProperty('--tilt-x', '0deg')
+  event.currentTarget.style.setProperty('--tilt-y', '0deg')
+}
+
+function updateMagneticEffect(event: React.PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse') return
+
+  const bounds = event.currentTarget.getBoundingClientRect()
+  const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width
+  const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height
+  event.currentTarget.style.setProperty('--magnet-x', `${x * 7}px`)
+  event.currentTarget.style.setProperty('--magnet-y', `${y * 7}px`)
+}
+
+function resetMagneticEffect(event: React.PointerEvent<HTMLElement>) {
+  event.currentTarget.style.setProperty('--magnet-x', '0px')
+  event.currentTarget.style.setProperty('--magnet-y', '0px')
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   return (
@@ -24,14 +59,14 @@ function Header() {
       <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         {navItems.map(([number, label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}><span>{number}</span> {label}</a>)}
-        <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>LET&apos;S TALK <ArrowUpRight size={14} /></a>
+        <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)} onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>LET&apos;S TALK <ArrowUpRight size={14} /></a>
       </nav>
     </header>
   )
 }
 
 function TerminalCard() {
-  return <div className="terminal-card" aria-label="System architecture profile card">
+  return <div className="terminal-card" aria-label="System architecture profile card" onPointerMove={event => updatePointerEffect(event, 2.2)} onPointerLeave={resetPointerTilt}>
     <div className="terminal-top"><div className="terminal-dots"><i /><i /><i /></div><span>LY / SYSTEM_PROFILE.JSON</span><span className="terminal-live">LIVE <b /></span></div>
     <div className="terminal-body">
       <div className="terminal-index">// 001 — ENGINEER PROFILE</div>
@@ -79,18 +114,7 @@ const projectCards = [
 function Projects() {
   return <section className="section projects-section reveal" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
     <div className="section-heading-row"><h2>Built for<br /><span>the real world.</span></h2><p>A selection of the problems I like to solve—<br />from first sketch to production-ready system.</p></div>
-    <div className="project-grid">{projectCards.map((project) => <article className={`project-card ${project.tone}`} key={project.id} onPointerMove={event => {
-      const bounds = event.currentTarget.getBoundingClientRect()
-      const x = (event.clientX - bounds.left) / bounds.width
-      const y = (event.clientY - bounds.top) / bounds.height
-      event.currentTarget.style.setProperty('--pointer-x', `${x * 100}%`)
-      event.currentTarget.style.setProperty('--pointer-y', `${y * 100}%`)
-      event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * 4}deg`)
-      event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * 4}deg`)
-    }} onPointerLeave={event => {
-      event.currentTarget.style.setProperty('--tilt-x', '0deg')
-      event.currentTarget.style.setProperty('--tilt-y', '0deg')
-    }}>
+    <div className="project-grid">{projectCards.map((project) => <article className={`project-card ${project.tone}`} key={project.id} onPointerMove={event => updatePointerEffect(event, 4)} onPointerLeave={resetPointerTilt}>
       <div className="project-art"><span className="project-art-index">/ {project.id}</span><span className="project-art-mark">{project.mark}</span><span className="project-art-caption">{project.type}</span></div>
       <div className="project-details"><div className="project-title-row"><h3>{project.name}</h3><span>↗</span></div><p>{project.text}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     </article>)}</div>
@@ -171,10 +195,10 @@ export default function Portfolio() {
             <div className="role-line"><span className="role-pulse" /><span className="role-current">FULL-STACK DEVELOPER</span><span className="role-slash">/ SOFTWARE ENGINEERING · SYSTEMS &amp; AI</span></div>
             <p className="hero-intro">I engineer <em>complete, scalable</em> web solutions— from crisp front-end interfaces to optimized back-end systems.</p>
             <p className="hero-bio">Computer Science graduate and Master&apos;s student in Software Engineering at Ibn Khaldoun University. Focused on system architecture, thoughtful products, and AI integration.</p>
-            <div className="hero-actions"><a className="button-primary" href="#projects">EXPLORE WORK <ArrowDown size={15} /></a><a className="button-secondary" href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer"><Code2 size={15} /> GITHUB <ArrowUpRight size={14} /></a></div>
+            <div className="hero-actions"><a className="button-primary" href="#projects" onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>EXPLORE WORK <ArrowDown size={15} /></a><a className="button-secondary" href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer" onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}><Code2 size={15} /> GITHUB <ArrowUpRight size={14} /></a></div>
             <CopyEmail />
           </div>
-          <div className="hero-visual"><div className="visual-meta"><span>FIG. 01</span><span>ENGINEER AT WORK</span></div><TerminalCard /><div className="visual-coordinate">35°22&apos;N&nbsp; / &nbsp;01°19&apos;E</div></div>
+          <div className="hero-visual" onPointerMove={event => updatePointerEffect(event)}><div className="visual-meta"><span>FIG. 01</span><span>ENGINEER AT WORK</span></div><TerminalCard /><div className="visual-coordinate">35°22&apos;N&nbsp; / &nbsp;01°19&apos;E</div></div>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span><span>INDEPENDENTLY MINDED. SYSTEMS ORIENTED.</span><span>01 / 05</span></div>
       </section>
@@ -196,7 +220,7 @@ export default function Portfolio() {
         <div className="timeline-layout"><h2>Always<br /><span>in progress.</span></h2><div className="timeline-list"><article><span className="timeline-year">NOW</span><span className="timeline-marker" /><div><h3>Master&apos;s in Software Engineering</h3><p>Ibn Khaldoun University · Tiaret, Algeria</p><span className="timeline-detail">FOCUS: SYSTEM ARCHITECTURE &amp; AI</span></div><span className="timeline-status">IN PROGRESS</span></article><article><span className="timeline-year">2024</span><span className="timeline-marker" /><div><h3>Bachelor&apos;s in Computer Science</h3><p>Built the foundations in computing and software development.</p><span className="timeline-detail">TIARET, ALGERIA</span></div><span className="timeline-status">COMPLETED</span></article><article><span className="timeline-year">NEXT</span><span className="timeline-marker future" /><div><h3>What we build together</h3><p>Looking for a team tackling meaningful engineering challenges.</p><span className="timeline-detail">YOUR TEAM / YOUR NEXT CHAPTER</span></div><span className="timeline-status">OPEN</span></article></div></div>
       </section>
 
-      <section className="contact-section page-wrap reveal" id="contact"><div className="contact-top"><SectionLabel number="05 / START A CONVERSATION">CONTACT</SectionLabel><span>GOOD THINGS START WITH A MESSAGE.</span></div><h2>Have a problem<br />worth <span>solving?</span></h2><div className="contact-bottom"><a className="contact-email" href={`mailto:${email}`}>{email} <ArrowUpRight size={22} /></a><p>Open to software engineering and full-stack opportunities.<br />Let&apos;s make something that matters.</p><div className="contact-links"><a href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={14} /></a><a href={`mailto:${email}`}>EMAIL <ArrowUpRight size={14} /></a></div></div></section>
+      <section className="contact-section page-wrap reveal" id="contact"><div className="contact-top"><SectionLabel number="05 / START A CONVERSATION">CONTACT</SectionLabel><span>GOOD THINGS START WITH A MESSAGE.</span></div><h2>Have a problem<br />worth <span>solving?</span></h2><div className="contact-bottom"><a className="contact-email" href={`mailto:${email}`} onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>{email} <ArrowUpRight size={22} /></a><p>Open to software engineering and full-stack opportunities.<br />Let&apos;s make something that matters.</p><div className="contact-links"><a href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={14} /></a><a href={`mailto:${email}`}>EMAIL <ArrowUpRight size={14} /></a></div></div></section>
     </main>
     <footer className="site-footer page-wrap"><a href="#top" className="footer-brand">LY <span>// 26</span></a><span>DESIGNED &amp; ENGINEERED WITH INTENTION</span><span>© 2026 LARBI YOUCEF</span></footer>
   </>
