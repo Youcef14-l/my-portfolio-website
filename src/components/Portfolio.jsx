@@ -105,7 +105,7 @@ function SectionLabel({ number, children }) {
 
 const projectCards = [
   { id: '01', name: 'Nursery App management', type: 'WEB APPLICATION', text: 'End-to-end product thinking: thoughtful interfaces, reliable APIs, and data models built to scale.', tags: ['REACT', 'NODE.JS', 'POSTGRESQL'], tone: 'project-lime', mark: '01' },
-  { id: '02', name: 'Blogger future i', type: 'INTELLIGENT SYSTEMS', text: 'Practical AI woven into real workflows, with a focus on useful experiences and dependable architecture.', tags: ['AI', 'API DESIGN', 'SYSTEMS'], tone: 'project-graph', mark: '∿' },
+  { id: '02', name: 'Construction website Blogger', type: 'INTELLIGENT SYSTEMS', text: 'Practical AI woven into real workflows, with a focus on useful experiences and dependable architecture.', tags: ['AI', 'API DESIGN', 'SYSTEMS'], tone: 'project-graph', mark: '∿' },
   { id: '03', name: 'Professional To-Do list website', type: 'FRONT-END SYSTEMS', text: 'Responsive, accessible interfaces engineered with the same care as the systems behind them.', tags: ['NEXT.JS', 'TYPESCRIPT', 'UI'], tone: 'project-paper', mark: 'LY' },
 ]
 
