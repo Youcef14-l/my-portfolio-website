@@ -158,6 +158,8 @@ button { font: inherit; }
 .project-card:nth-child(2) .project-art::after { animation-delay: -2.7s; }
 .project-art-mark { z-index: 1; }
 .project-card:nth-child(3) .project-art::after { animation-delay: -5.1s; }
+.project-art-image { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.project-card:hover .project-art-image { transform: scale(1.055); }
 .terminal-card::before { position: absolute; z-index: 3; top: -28%; left: 0; width: 100%; height: 24%; content: ''; transform: translateY(-100%); background: linear-gradient(180deg, transparent, #ccff0010, transparent); pointer-events: none; animation: terminal-scan 9s linear infinite; }
 .terminal-live b { animation: live-pulse 1.8s ease-in-out infinite; }
 .terminal-orbit i { animation: orbit-drift 4.8s ease-in-out infinite alternate; }

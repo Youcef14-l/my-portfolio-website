@@ -104,18 +104,18 @@ function SectionLabel({ number, children }) {
 }
 
 const projectCards = [
-  { id: '01', name: 'Nursery App management', type: 'WEB APPLICATION', text: 'End-to-end product thinking: thoughtful interfaces, reliable APIs, and data models built to scale.', tags: ['REACT', 'NODE.JS', 'POSTGRESQL'], tone: 'project-lime', mark: '01' },
-  { id: '02', name: 'Construction website Blogger', type: 'INTELLIGENT SYSTEMS', text: 'Practical AI woven into real workflows, with a focus on useful experiences and dependable architecture.', tags: ['AI', 'API DESIGN', 'SYSTEMS'], tone: 'project-graph', mark: '∿' },
-  { id: '03', name: 'Professional To-Do list website', type: 'FRONT-END SYSTEMS', text: 'Responsive, accessible interfaces engineered with the same care as the systems behind them.', tags: ['NEXT.JS', 'TYPESCRIPT', 'UI'], tone: 'project-paper', mark: 'LY' },
+  { id: '01', name: 'Blogger & Actuality Management System', type: 'WEB APPLICATION', text: 'Developed a complete Blog and News Management Module as part of a larger web platform. The system enables administrators to create, manage, publish, and organize articles while providing users with an interactive reading experience.', tags: ['REACT', 'NODE.JS', 'POSTGRESQL','SUPABASE'], tone: 'project-lime', mark: '01', image: '/projects/single-article-page.png' },
+  { id: '02', name: 'Nursery Management System', type: 'WEB APPLICATION', text: 'Practical AI woven into real workflows, with a focus on useful experiences and dependable architecture.', tags: ['REACT', 'TAILWINDCSS', 'FIREBASE'], tone: 'project-graph', mark: '', image: '/projects/nursery-project-1.png' },
+  { id: '03', name: 'Professional To-Do list website', type: 'WEB APPLICATION', text: 'Responsive, accessible interfaces engineered with the same care as the systems behind them.', tags: ['HTML', 'CSS', 'JAVASCRIPT'], tone: 'project-paper', mark: 'LY', image: '/projects/to-do-list.png' },
 ]
 
-const skillTicker = ['REACT', 'NEXT.JS', 'TYPESCRIPT', 'NODE.JS', 'POSTGRESQL', 'SUPABASE', 'SYSTEM DESIGN', 'AI INTEGRATION', 'CSS']
+const skillTicker = ['REACT', 'UML', 'JAVASCRIPT', 'NODE.JS', 'POSTGRESQL', 'SUPABASE', 'SYSTEM DESIGN', 'FIREBASE', 'CSS']
 
 function Projects() {
   return <section className="section projects-section page-wrap" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
-    <div className="section-heading-row"><h2 data-scroll="title">Built for<br /><span>the real world.</span></h2><p data-scroll="up" data-scroll-delay="1">A selection of the problems I like to solve—<br />from first sketch to production-ready system.</p></div>
+    <div className="section-heading-row"><h2 data-scroll="title" >Projects<br /><span>I've built.</span></h2><p data-scroll="up" data-scroll-delay="1">A selection of the problems I like to solve—<br />from first sketch to production-ready system.</p></div>
     <div className="project-grid">{projectCards.map((project, index) => <article className={`project-card ${project.tone}${project.id === '01' ? ' project-card-featured' : ''}`} key={project.id} data-scroll="card" data-scroll-delay={index === 0 ? 0 : 1 + (index - 1) * 0.8} onPointerMove={event => updatePointerEffect(event, 4)} onPointerLeave={resetPointerTilt}>
-      <div className="project-art"><span className="project-art-index">/ {project.id}</span><span className="project-art-mark">{project.mark}</span><span className="project-art-caption">{project.type}</span></div>
+      <div className="project-art"><span className="project-art-index">/ {project.id}</span>{project.image ? <img className="project-art-image" src={project.image} alt={`${project.name} preview`} loading="lazy" /> : <span className="project-art-mark">{project.mark}</span>}<span className="project-art-caption">{project.type}</span></div>
       <div className="project-details"><div className="project-title-row"><h3>{project.name}</h3><span>↗</span></div><p>{project.text}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     </article>)}</div>
     <div className="project-note" data-scroll="up"><span className="lime-square" /> DETAILED CASE STUDIES COMING SOON <span className="note-line" /></div>
@@ -268,7 +268,7 @@ export default function Portfolio() {
           <div className="stack-content">
             <p className="stack-lead" data-scroll="up" data-scroll-delay="1">A considered toolkit for taking ideas from interface to infrastructure.</p>
             <div className="stack-list">
-              <div className="stack-row" data-scroll="right" data-scroll-delay="1"><span>01</span><strong>FRONT-END</strong><div>React <i /> Next.js <i /> TypeScript <i /> CSS</div><b>↗</b></div>
+              <div className="stack-row" data-scroll="right" data-scroll-delay="1"><span>01</span><strong>FRONT-END</strong><div>React <i /> JavaScript <i /> TailwindCSS <i /></div><b>↗</b></div>
               <div className="stack-row" data-scroll="right" data-scroll-delay="2"><span>02</span><strong>BACK-END</strong><div>Node.js <i /> REST APIs <i /> PostgreSQL</div><b>↗</b></div>
               <div className="stack-row" data-scroll="right" data-scroll-delay="3"><span>03</span><strong>PLATFORM</strong><div>Supabase <i /> Git <i /> Vercel</div><b>↗</b></div>
               <div className="stack-row" data-scroll="right" data-scroll-delay="4"><span>04</span><strong>EXPLORING</strong><div>AI integration <i /> System design</div><b>↗</b></div>
@@ -285,7 +285,6 @@ export default function Portfolio() {
             <span className="timeline-progress" data-scroll="track" aria-hidden="true" />
             <article data-scroll="left" data-scroll-delay="1"><span className="timeline-year">NOW</span><span className="timeline-marker" /><div><h3>Master&apos;s in Software Engineering</h3><p>Ibn Khaldoun University · Tiaret, Algeria</p><span className="timeline-detail">FOCUS: SYSTEM ARCHITECTURE &amp; AI</span></div><span className="timeline-status">IN PROGRESS</span></article>
             <article data-scroll="left" data-scroll-delay="2"><span className="timeline-year">2024</span><span className="timeline-marker" /><div><h3>Bachelor&apos;s in Computer Science</h3><p>Built the foundations in computing and software development.</p><span className="timeline-detail">TIARET, ALGERIA</span></div><span className="timeline-status">COMPLETED</span></article>
-            <article data-scroll="left" data-scroll-delay="3"><span className="timeline-year">NEXT</span><span className="timeline-marker future" /><div><h3>What we build together</h3><p>Looking for a team tackling meaningful engineering challenges.</p><span className="timeline-detail">YOUR TEAM / YOUR NEXT CHAPTER</span></div><span className="timeline-status">OPEN</span></article>
           </div>
         </div>
       </section>
@@ -296,6 +295,6 @@ export default function Portfolio() {
         <div className="contact-bottom" data-scroll="up" data-scroll-delay="1"><a className="contact-email" href={`mailto:${email}`} onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>{email} <ArrowUpRight size={22} /></a><p>Open to software engineering and full-stack opportunities.<br />Let&apos;s make something that matters.</p><div className="contact-links"><a href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={14} /></a><a href={`mailto:${email}`}>EMAIL <ArrowUpRight size={14} /></a></div></div>
       </section>
     </main>
-    <footer className="site-footer page-wrap"><a href="#top" className="footer-brand">LY <span>// 26</span></a><span>DESIGNED &amp; ENGINEERED WITH INTENTION</span><span>© 2026 LARBI YOUCEF</span></footer>
+    <footer className="site-footer page-wrap"><a href="#top" className="footer-brand">LY</a><span>DESIGNED &amp; ENGINEERED WITH INTENTION</span><span>© 2026 LARBI YOUCEF</span></footer>
   </>
 }
