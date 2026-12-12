@@ -103,13 +103,98 @@ function SectionLabel({ number, children }) {
   return <div className="section-label" data-scroll="up"><span>{number}</span><span>{children}</span><i data-scroll="line" /></div>
 }
 
-const projectCards = [
-  { id: '01', name: 'Blogger & Actuality Management System', type: 'WEB APPLICATION', text: 'Developed a complete Blog and News Management Module as part of a larger web platform. The system enables administrators to create, manage, publish, and organize articles while providing users with an interactive reading experience.', tags: ['REACT', 'NODE.JS', 'POSTGRESQL','SUPABASE'], tone: 'project-lime', mark: '01', image: '/projects/single-article-page.png' },
-  { id: '02', name: 'Nursery Management System', type: 'WEB APPLICATION', text: 'Practical AI woven into real workflows, with a focus on useful experiences and dependable architecture.', tags: ['REACT', 'TAILWINDCSS', 'FIREBASE'], tone: 'project-graph', mark: '', image: '/projects/nursery-project-1.png' },
-  { id: '03', name: 'Professional To-Do list website', type: 'WEB APPLICATION', text: 'Responsive, accessible interfaces engineered with the same care as the systems behind them.', tags: ['HTML', 'CSS', 'JAVASCRIPT'], tone: 'project-paper', mark: 'LY', image: '/projects/to-do-list.png' },
-]
 
-const skillTicker = ['REACT', 'UML', 'JAVASCRIPT', 'NODE.JS', 'POSTGRESQL', 'SUPABASE', 'SYSTEM DESIGN', 'FIREBASE', 'CSS']
+const projectCards = [
+  {
+    id: '01',
+    name: 'Doctor Appointment Platform',
+    type: 'FULL-STACK WEB APPLICATION',
+    text: 'A healthcare appointment platform connecting patients with doctors. Patients can discover specialists, manage appointments, and review their booking history, while doctors can manage their medical cabinets, availability schedules, and appointments.',
+    tags: [
+      'REACT',
+      'NODE.JS',
+      'EXPRESS.JS',
+      'POSTGRESQL',
+      'SUPABASE',
+      'PRISMA'
+    ],
+    tone: 'project-graph',
+    mark: '01',
+    image: '/projects/MaSante.png'
+  },
+  {
+    id: '02',
+    name: 'Blogger & News Management Platform',
+    type: 'FULL-STACK WEB APPLICATION',
+    text: 'A full-stack content management platform that enables administrators to create, edit, publish, and organize articles. Features a rich-text editing experience, structured content management, and a responsive interface for readers.',
+    tags: [
+      'REACT',
+      'TAILWIND CSS',
+      'NODE.JS',
+      'EXPRESS.JS',
+      'POSTGRESQL',
+      'SUPABASE',
+      'LEXICAL',
+      'ZOD'
+    ],
+    tone: 'project-lime',
+    mark: '02',
+    image: '/projects/single-article-page.png'
+  },
+  {
+    id: '03',
+    name: 'Nursery Management System',
+    type: 'FULL-STACK WEB APPLICATION',
+    text: 'A digital management solution designed to simplify nursery operations, organize child records, manage daily activities, and centralize administrative information through an intuitive interface and real-time database integration.',
+    tags: [
+      'REACT',
+      'TAILWIND CSS',
+      'FIREBASE',
+      'JAVASCRIPT'
+    ],
+    tone: 'project-graph',
+    mark: '03',
+    image: '/projects/nursery-project-1.png'
+  },
+  {
+    id: '04',
+    name: 'Bank Management System',
+    type: 'FULL-STACK WEB APPLICATION',
+    text: 'A comprehensive banking management system designed to digitalize banking operations and financial transactions. Supports account management, deposits, withdrawals, fund transfers, transaction history, and role-based access control with dedicated permissions for different banking staff.',
+    tags: [
+      'REACT',
+      'TAILWIND CSS',
+      'NODE.JS',
+      'EXPRESS.JS',
+      'POSTGRESQL',
+      'SUPABASE',
+      'PRISMA',
+      'JWT',
+      'ZOD'
+    ],
+    tone: 'project-lime',
+    mark: '04',
+    image: '/projects/nursery-project-1.png'
+  },
+  {
+    id: '05',
+    name: 'Professional To-Do List',
+    type: 'FRONTEND WEB APPLICATION',
+    text: 'A productivity application focused on task organization and daily planning. Includes interactive task management, status tracking, and persistent local storage, wrapped in a clean, responsive, and user-friendly interface.',
+    tags: [
+      'HTML5',
+      'CSS3',
+      'JAVASCRIPT',
+      'LOCAL STORAGE'
+    ],
+    tone: 'project-paper',
+    mark: '05',
+    image: '/projects/to-do-list.png'
+  }
+];
+
+
+const skillTicker = ['REACT', 'UML', 'JAVASCRIPT', 'NODE.JS', 'POSTGRESQL', 'SUPABASE', 'SYSTEM DESIGN', 'FIREBASE', 'CSS','EXPRESS','PRISMA']
 
 function Projects() {
   return <section className="section projects-section page-wrap" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
