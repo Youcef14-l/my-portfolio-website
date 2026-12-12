@@ -174,7 +174,7 @@ const projectCards = [
     ],
     tone: 'project-lime',
     mark: '04',
-    image: '/projects/nursery-project-1.png'
+    image: '/projects/bank-management.png'
   },
   {
     id: '05',
