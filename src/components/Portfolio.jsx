@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowUpRight, Check, Code2, Copy, Menu, X } from 'lucide-react'
+import { projects } from '../data/projects.data.js'
 
 const email = 'larbi5youcef@gmail.com'
 const navItems = [
@@ -10,7 +12,7 @@ const navItems = [
   ['', 'Contact', '#contact'],
 ]
 
-function updatePointerEffect(event, tiltStrength = 0) {
+export function updatePointerEffect(event, tiltStrength = 0) {
   if (event.pointerType !== 'mouse') return
 
   const bounds = event.currentTarget.getBoundingClientRect()
@@ -25,12 +27,12 @@ function updatePointerEffect(event, tiltStrength = 0) {
   }
 }
 
-function resetPointerTilt(event) {
+export function resetPointerTilt(event) {
   event.currentTarget.style.setProperty('--tilt-x', '0deg')
   event.currentTarget.style.setProperty('--tilt-y', '0deg')
 }
 
-function updateMagneticEffect(event) {
+export function updateMagneticEffect(event) {
   if (event.pointerType !== 'mouse') return
 
   const bounds = event.currentTarget.getBoundingClientRect()
@@ -40,24 +42,36 @@ function updateMagneticEffect(event) {
   event.currentTarget.style.setProperty('--magnet-y', `${y * 7}px`)
 }
 
-function resetMagneticEffect(event) {
+export function resetMagneticEffect(event) {
   event.currentTarget.style.setProperty('--magnet-x', '0px')
   event.currentTarget.style.setProperty('--magnet-y', '0px')
 }
 
-function Header() {
+export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const isHome = location.pathname === '/'
+
+  function handleNavClick(event, hash) {
+    setMenuOpen(false)
+    if (!isHome) {
+      event.preventDefault()
+      navigate(`/${hash}`)
+    }
+  }
+
   return (
     <header className="site-header">
       <div className="scroll-progress" aria-hidden="true" />
-      <a className="brand" href="#top" aria-label="Larbi Youcef, home">
+      <a className="brand" href={isHome ? '#top' : '/'} onClick={event => handleNavClick(event, '#top')} aria-label="Larbi Youcef, home">
         <span className="brand-mark">LY</span>
         <span className="availability"><i /> AVAILABLE FOR WORK</span>
       </a>
       <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-        {navItems.map(([number, label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}> {label}</a>)}
-        <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)} onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>LET&apos;S TALK <ArrowUpRight size={14} /></a>
+        {navItems.map(([number, label, href]) => <a key={href} href={isHome ? href : `/${href}`} onClick={event => handleNavClick(event, href)}> {label}</a>)}
+        <a className="nav-cta" href={isHome ? '#contact' : '/#contact'} onClick={event => handleNavClick(event, '#contact')} onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>LET&apos;S TALK <ArrowUpRight size={14} /></a>
       </nav>
     </header>
   )
@@ -99,109 +113,32 @@ function CopyEmail() {
   </button>
 }
 
-function SectionLabel({ number, children }) {
+export function SectionLabel({ number, children }) {
   return <div className="section-label" data-scroll="up"><span>{number}</span><span>{children}</span><i data-scroll="line" /></div>
 }
-
-
-const projectCards = [
-  {
-    id: '01',
-    name: 'Doctor Appointment Platform',
-    type: 'FULL-STACK WEB APPLICATION',
-    text: 'A healthcare appointment platform connecting patients with doctors. Patients can discover specialists, manage appointments, and review their booking history, while doctors can manage their medical cabinets, availability schedules, and appointments.',
-    tags: [
-      'REACT',
-      'NODE.JS',
-      'EXPRESS.JS',
-      'POSTGRESQL',
-      'SUPABASE',
-      'PRISMA'
-    ],
-    tone: 'project-graph',
-    mark: '01',
-    image: '/projects/MaSante.png'
-  },
-  {
-    id: '02',
-    name: 'Blogger & News Management Platform',
-    type: 'FULL-STACK WEB APPLICATION',
-    text: 'A full-stack content management platform that enables administrators to create, edit, publish, and organize articles. Features a rich-text editing experience, structured content management, and a responsive interface for readers.',
-    tags: [
-      'REACT',
-      'TAILWIND CSS',
-      'NODE.JS',
-      'EXPRESS.JS',
-      'POSTGRESQL',
-      'SUPABASE',
-      'LEXICAL',
-      'ZOD'
-    ],
-    tone: 'project-lime',
-    mark: '02',
-    image: '/projects/single-article-page.png'
-  },
-  {
-    id: '03',
-    name: 'Nursery Management System',
-    type: 'FULL-STACK WEB APPLICATION',
-    text: 'A digital management solution designed to simplify nursery operations, organize child records, manage daily activities, and centralize administrative information through an intuitive interface and real-time database integration.',
-    tags: [
-      'REACT',
-      'TAILWIND CSS',
-      'FIREBASE',
-      'JAVASCRIPT'
-    ],
-    tone: 'project-graph',
-    mark: '03',
-    image: '/projects/nursery-project-1.png'
-  },
-  {
-    id: '04',
-    name: 'Bank Management System',
-    type: 'FULL-STACK WEB APPLICATION',
-    text: 'A comprehensive banking management system designed to digitalize banking operations and financial transactions. Supports account management, deposits, withdrawals, fund transfers, transaction history, and role-based access control with dedicated permissions for different banking staff.',
-    tags: [
-      'REACT',
-      'TAILWIND CSS',
-      'NODE.JS',
-      'EXPRESS.JS',
-      'POSTGRESQL',
-      'SUPABASE',
-      'PRISMA',
-      'JWT',
-      'ZOD'
-    ],
-    tone: 'project-lime',
-    mark: '04',
-    image: '/projects/bank-management.png'
-  },
-  {
-    id: '05',
-    name: 'Professional To-Do List',
-    type: 'FRONTEND WEB APPLICATION',
-    text: 'A productivity application focused on task organization and daily planning. Includes interactive task management, status tracking, and persistent local storage, wrapped in a clean, responsive, and user-friendly interface.',
-    tags: [
-      'HTML5',
-      'CSS3',
-      'JAVASCRIPT',
-      'LOCAL STORAGE'
-    ],
-    tone: 'project-paper',
-    mark: '05',
-    image: '/projects/to-do-list.png'
-  }
-];
 
 
 const skillTicker = ['REACT', 'UML', 'JAVASCRIPT', 'NODE.JS', 'POSTGRESQL', 'SUPABASE', 'SYSTEM DESIGN', 'FIREBASE', 'CSS','EXPRESS','PRISMA']
 
 function Projects() {
+  const navigate = useNavigate()
+
+  function openProject(slug) {
+    navigate(`/projects/${slug}`)
+  }
+
+  function handleCardKeyDown(event, slug) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      openProject(slug)
+    }
+  }
+
   return <section className="section projects-section page-wrap" id="projects"><SectionLabel number="02 / SELECTED WORK">PROJECTS</SectionLabel>
     <div className="section-heading-row"><h2 data-scroll="title" >Projects<br /><span>I've built.</span></h2><p data-scroll="up" data-scroll-delay="1">A selection of the problems I like to solve—<br />from first sketch to production-ready system.</p></div>
-    <div className="project-grid">{projectCards.map((project, index) => <article className={`project-card ${project.tone}${project.id === '01' ? ' project-card-featured' : ''}`} key={project.id} data-scroll="card" data-scroll-delay={index === 0 ? 0 : 1 + (index - 1) * 0.8} onPointerMove={event => updatePointerEffect(event, 4)} onPointerLeave={resetPointerTilt}>
-      <div className="project-art"><span className="project-art-index">/ {project.id}</span>{project.image ? <img className="project-art-image" src={project.image} alt={`${project.name} preview`} loading="lazy" /> : <span className="project-art-mark">{project.mark}</span>}<span className="project-art-caption">{project.type}</span></div>
-      <div className="project-details"><div className="project-title-row"><h3>{project.name}</h3><span>↗</span></div><p>{project.text}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+    <div className="project-grid">{projects.map((project, index) => <article className={`project-card ${project.tone}${project.id === '01' ? ' project-card-featured' : ''}`} key={project.id} data-scroll="card" data-scroll-delay={index === 0 ? 0 : 1 + (index - 1) * 0.8} onPointerMove={event => updatePointerEffect(event, 4)} onPointerLeave={resetPointerTilt} onClick={() => openProject(project.slug)} onKeyDown={event => handleCardKeyDown(event, project.slug)} role="link" tabIndex={0} aria-label={`View case study for ${project.title}`}>
+      <div className="project-art"><span className="project-art-index">/ {project.id}</span>{project.coverImage ? <img className="project-art-image" src={project.coverImage} alt={`${project.title} preview`} loading="lazy" /> : <span className="project-art-mark">{project.mark}</span>}<span className="project-art-caption">{project.category}</span></div>
+      <div className="project-details"><div className="project-title-row"><h3>{project.title}</h3><span>↗</span></div><p>{project.shortDescription}</p><div className="tag-row">{project.techStack.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     </article>)}</div>
     <div className="project-note" data-scroll="up"><span className="lime-square" /> DETAILED CASE STUDIES COMING SOON <span className="note-line" /></div>
   </section>
@@ -221,7 +158,7 @@ function getDocumentTop(element) {
 const clamp01 = (value) => Math.min(1, Math.max(0, value))
 const easeOutCubic = (value) => 1 - Math.pow(1 - value, 3)
 
-export default function Portfolio() {
+export function useScrollMotion(key = '') {
   useEffect(() => {
     const root = document.documentElement
     const main = document.querySelector('main')
@@ -307,7 +244,67 @@ export default function Portfolio() {
       cancelAnimationFrame(measureFrame)
       main?.classList.remove('page-ready')
     }
+  }, [key])
+}
+
+export function ContactSection() {
+  return (
+    <section className="contact-section page-wrap" id="contact">
+      <div className="contact-top"><SectionLabel number="05 / START A CONVERSATION">CONTACT</SectionLabel><span data-scroll="up" data-scroll-delay="1">GOOD THINGS START WITH A MESSAGE.</span></div>
+      <h2 data-scroll="zoom">Have a problem<br />worth <span>solving?</span></h2>
+      <div className="contact-bottom" data-scroll="up" data-scroll-delay="1"><a className="contact-email" href={`mailto:${email}`} onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>{email} <ArrowUpRight size={22} /></a><p>Open to software engineering and full-stack opportunities.<br />Let&apos;s make something that matters.</p><div className="contact-links"><a href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={14} /></a><a href={`mailto:${email}`}>EMAIL <ArrowUpRight size={14} /></a></div></div>
+    </section>
+  )
+}
+
+export function Footer() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const isHome = location.pathname === '/'
+
+  function handleBrandClick(event) {
+    if (!isHome) {
+      event.preventDefault()
+      navigate('/')
+    }
+  }
+
+  return (
+    <footer className="site-footer page-wrap">
+      <a href={isHome ? '#top' : '/'} className="footer-brand" onClick={handleBrandClick}>LY</a>
+      <span>DESIGNED &amp; ENGINEERED WITH INTENTION</span>
+      <span>© 2026 LARBI YOUCEF</span>
+    </footer>
+  )
+}
+
+export default function Portfolio() {
+  const location = useLocation()
+  useScrollMotion()
+
+  useEffect(() => {
+    document.title = 'Larbi Youcef - Full-Stack Developer & Software Engineer'
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Portfolio of Larbi Youcef, a full-stack developer and software engineering graduate student based in Tiaret, Algeria. Focused on system architecture and AI integration.',
+      )
+    }
   }, [])
+
+  useEffect(() => {
+    if (!location.hash) return
+    const targetId = location.hash.slice(1)
+    const scrollToTarget = () => {
+      const element = document.getElementById(targetId)
+      if (element) {
+        element.scrollIntoView({ behavior: 'instant' })
+      }
+    }
+    const rafId = requestAnimationFrame(scrollToTarget)
+    return () => cancelAnimationFrame(rafId)
+  }, [location.hash])
 
   return <>
     <Header />
@@ -374,12 +371,8 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="contact-section page-wrap" id="contact">
-        <div className="contact-top"><SectionLabel number="05 / START A CONVERSATION">CONTACT</SectionLabel><span data-scroll="up" data-scroll-delay="1">GOOD THINGS START WITH A MESSAGE.</span></div>
-        <h2 data-scroll="zoom">Have a problem<br />worth <span>solving?</span></h2>
-        <div className="contact-bottom" data-scroll="up" data-scroll-delay="1"><a className="contact-email" href={`mailto:${email}`} onPointerMove={updateMagneticEffect} onPointerLeave={resetMagneticEffect}>{email} <ArrowUpRight size={22} /></a><p>Open to software engineering and full-stack opportunities.<br />Let&apos;s make something that matters.</p><div className="contact-links"><a href="https://github.com/Youcef14-l" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={14} /></a><a href={`mailto:${email}`}>EMAIL <ArrowUpRight size={14} /></a></div></div>
-      </section>
+      <ContactSection />
     </main>
-    <footer className="site-footer page-wrap"><a href="#top" className="footer-brand">LY</a><span>DESIGNED &amp; ENGINEERED WITH INTENTION</span><span>© 2026 LARBI YOUCEF</span></footer>
+    <Footer />
   </>
 }
