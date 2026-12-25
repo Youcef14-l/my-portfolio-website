@@ -225,10 +225,26 @@ export function useScrollMotion(key = '') {
     const requestUpdate = () => { if (!frame) frame = requestAnimationFrame(update) }
     const requestMeasure = () => { if (!measureFrame) measureFrame = requestAnimationFrame(measure) }
 
+    let bgFrame = 0
+    let pendingBgX = 50
+    let pendingBgY = 25
+    const commitBgPointer = () => {
+      bgFrame = 0
+      root.style.setProperty('--bg-x', `${pendingBgX}%`)
+      root.style.setProperty('--bg-y', `${pendingBgY}%`)
+    }
+    const handleBgPointerMove = event => {
+      if (prefersReducedMotion || event.pointerType !== 'mouse') return
+      pendingBgX = Number(((event.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(2))
+      pendingBgY = Number(((event.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(2))
+      if (!bgFrame) bgFrame = requestAnimationFrame(commitBgPointer)
+    }
+
     if (!prefersReducedMotion) main?.classList.add('page-ready')
 
     measure()
     window.addEventListener('scroll', requestUpdate, { passive: true })
+    window.addEventListener('pointermove', handleBgPointerMove, { passive: true })
     window.addEventListener('resize', requestMeasure)
     window.addEventListener('load', requestMeasure)
     document.fonts?.ready.then(requestMeasure).catch(() => {})
@@ -237,11 +253,13 @@ export function useScrollMotion(key = '') {
 
     return () => {
       window.removeEventListener('scroll', requestUpdate)
+      window.removeEventListener('pointermove', handleBgPointerMove)
       window.removeEventListener('resize', requestMeasure)
       window.removeEventListener('load', requestMeasure)
       resizeObserver?.disconnect()
       cancelAnimationFrame(frame)
       cancelAnimationFrame(measureFrame)
+      cancelAnimationFrame(bgFrame)
       main?.classList.remove('page-ready')
     }
   }, [key])
