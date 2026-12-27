@@ -237,24 +237,30 @@ export default function ProjectDetail() {
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
-                <button
-                  type="button"
-                  className="gallery-stage-trigger"
-                  onClick={() => setLightboxOpen(true)}
-                  aria-label={`Open fullscreen view of ${currentImage?.alt || project.title}`}
-                >
-                  {currentImage && (
+                {currentImage ? (
+                  <button
+                    type="button"
+                    className="gallery-stage-trigger"
+                    onClick={() => setLightboxOpen(true)}
+                    aria-label={`Open fullscreen view of ${currentImage.alt || project.title}`}
+                  >
                     <img
                       src={currentImage.src}
                       alt={currentImage.alt}
                       loading="lazy"
                       className="gallery-main-img"
                     />
-                  )}
-                  <span className="gallery-expand-pill">
-                    <Expand size={12} /> EXPAND
-                  </span>
-                </button>
+                    <span className="gallery-expand-pill">
+                      <Expand size={12} /> EXPAND
+                    </span>
+                  </button>
+                ) : (
+                  <div className="gallery-empty" aria-label={`${project.title} visual placeholder`}>
+                    <span>/ {project.id}</span>
+                    <strong>{project.mark}</strong>
+                    <span>{project.category}</span>
+                  </div>
+                )}
 
                 {hasMultipleImages && (
                   <>
@@ -278,13 +284,15 @@ export default function ProjectDetail() {
                 )}
               </div>
 
-              <div className="gallery-caption-row">
-                <span className="gallery-counter">
-                  {String(activeIndex + 1).padStart(2, '0')} /{' '}
-                  {String(images.length).padStart(2, '0')}
-                </span>
-                {currentImage?.caption && <p>{currentImage.caption}</p>}
-              </div>
+              {images.length > 0 && (
+                <div className="gallery-caption-row">
+                  <span className="gallery-counter">
+                    {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                    {String(images.length).padStart(2, '0')}
+                  </span>
+                  {currentImage?.caption && <p>{currentImage.caption}</p>}
+                </div>
+              )}
 
               {hasMultipleImages && (
                 <div className="gallery-thumbs" role="tablist" aria-label="Project thumbnails">
@@ -370,6 +378,18 @@ export default function ProjectDetail() {
             <article className="case-study-block" data-scroll="up" data-scroll-delay="1">
               <SectionLabel number="03 / THE SOLUTION">ARCHITECTURE &amp; APPROACH</SectionLabel>
               <p className="case-study-prose">{project.caseStudy.solution}</p>
+              {project.caseStudy.architecture?.length > 0 && (
+                <div className="architecture-flow" aria-label="System architecture flow">
+                  {project.caseStudy.architecture.map((step, idx) => (
+                    <span className="architecture-step" key={step}>
+                      {step}
+                      {idx < project.caseStudy.architecture.length - 1 && (
+                        <ArrowRight size={12} aria-hidden="true" />
+                      )}
+                    </span>
+                  ))}
+                </div>
+              )}
             </article>
           </div>
         </section>
@@ -410,6 +430,46 @@ export default function ProjectDetail() {
               ))}
             </ul>
           </div>
+
+          {project.caseStudy.patterns?.length > 0 && (
+            <div className="case-study-block" data-scroll="up">
+              <SectionLabel number="04B / DESIGN PATTERNS">SOFTWARE ENGINEERING</SectionLabel>
+              <div className="challenges-grid">
+                {project.caseStudy.patterns.map((pattern, idx) => (
+                  <article
+                    className="challenge-card"
+                    key={pattern.title}
+                    onPointerMove={event => updatePointerEffect(event, 3)}
+                    onPointerLeave={resetPointerTilt}
+                  >
+                    <span className="challenge-index">// 0{idx + 1}</span>
+                    <h3>{pattern.title}</h3>
+                    <p>{pattern.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.caseStudy.roles?.length > 0 && (
+            <div className="case-study-block" data-scroll="up">
+              <SectionLabel number="04B / STAFF ROLES">ROLE-BASED ACCESS CONTROL</SectionLabel>
+              <div className="challenges-grid">
+                {project.caseStudy.roles.map((roleItem, idx) => (
+                  <article
+                    className="challenge-card"
+                    key={roleItem.title}
+                    onPointerMove={event => updatePointerEffect(event, 3)}
+                    onPointerLeave={resetPointerTilt}
+                  >
+                    <span className="challenge-index">// 0{idx + 1}</span>
+                    <h3>{roleItem.title}</h3>
+                    <p>{roleItem.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="case-study-block case-study-challenges" data-scroll="up">
             <SectionLabel number="05 / CHALLENGES">ENGINEERING TRADEOFFS</SectionLabel>
