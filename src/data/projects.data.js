@@ -12,12 +12,18 @@ export const projects = [
     duration: '8 Weeks',
     tone: 'project-graph',
     mark: '01',
-    coverImage: '',
-    images: [],
+    coverImage: '/projects/DoctorAppointment/nursery-project-1.png',
+    images: [
+      {
+        src: '/projects/DoctorAppointment/nursery-project-1.png',
+        alt: 'Doctor Appointment & Healthcare Management Platform interface preview',
+        caption: 'Healthcare appointment and cabinet management interface preview.',
+      },
+    ],
     techStack: ['REACT', 'NODE.JS', 'EXPRESS.JS', 'POSTGRESQL', 'SUPABASE', 'PRISMA', 'ZOD', 'JWT'],
     links: {
-      live: '',
-      github: 'https://github.com/Youcef14-l',
+      live: '#',
+      github: '#',
     },
     caseStudy: {
       overview:
@@ -146,8 +152,8 @@ export const projects = [
       'JSONB',
     ],
     links: {
-      live: '',
-      github: 'https://github.com/Youcef14-l',
+      live: '#',
+      github: '#',
     },
     caseStudy: {
       overview:
@@ -216,8 +222,8 @@ export const projects = [
     ],
     techStack: ['REACT', 'TAILWIND CSS', 'FIREBASE', 'JAVASCRIPT'],
     links: {
-      live: '',
-      github: 'https://github.com/Youcef14-l',
+      live: '#',
+      github: '#',
     },
     caseStudy: {
       overview:
@@ -301,8 +307,8 @@ export const projects = [
       'SUPERTEST',
     ],
     links: {
-      live: '',
-      github: 'https://github.com/Youcef14-l',
+      live: '#',
+      github: '#',
     },
     caseStudy: {
       overview:
@@ -403,8 +409,8 @@ export const projects = [
     ],
     techStack: ['HTML5', 'CSS3', 'JAVASCRIPT', 'LOCAL STORAGE'],
     links: {
-      live: '',
-      github: 'https://github.com/Youcef14-l',
+      live: '#',
+      github: '#',
     },
     caseStudy: {
       overview:

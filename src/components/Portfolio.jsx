@@ -140,7 +140,7 @@ function Projects() {
       <div className="project-art"><span className="project-art-index">/ {project.id}</span>{project.coverImage ? <img className="project-art-image" src={project.coverImage} alt={`${project.title} preview`} loading="lazy" /> : <span className="project-art-mark">{project.mark}</span>}<span className="project-art-caption">{project.category}</span></div>
       <div className="project-details"><div className="project-title-row"><h3>{project.title}</h3><span>↗</span></div><p>{project.shortDescription}</p><div className="tag-row">{project.techStack.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     </article>)}</div>
-    <div className="project-note" data-scroll="up"><span className="lime-square" /> DETAILED CASE STUDIES COMING SOON <span className="note-line" /></div>
+    <div className="project-note" data-scroll="up"><span className="lime-square" /> CLICK ANY PROJECT TO VIEW FULL CASE STUDY <span className="note-line" /></div>
   </section>
 }
 
@@ -384,7 +384,8 @@ export default function Portfolio() {
           <div className="timeline-list">
             <span className="timeline-progress" data-scroll="track" aria-hidden="true" />
             <article data-scroll="left" data-scroll-delay="1"><span className="timeline-year">NOW</span><span className="timeline-marker" /><div><h3>Master&apos;s in Software Engineering</h3><p>Ibn Khaldoun University · Tiaret, Algeria</p><span className="timeline-detail">FOCUS: SYSTEM ARCHITECTURE &amp; AI</span></div><span className="timeline-status">IN PROGRESS</span></article>
-            <article data-scroll="left" data-scroll-delay="2"><span className="timeline-year">2024</span><span className="timeline-marker" /><div><h3>Bachelor&apos;s in Computer Science</h3><p>Built the foundations in computing and software development.</p><span className="timeline-detail">TIARET, ALGERIA</span></div><span className="timeline-status">COMPLETED</span></article>
+            <article data-scroll="left" data-scroll-delay="2"><span className="timeline-year">2025</span><span className="timeline-marker" /><div><h3>Full-Stack Systems &amp; Architecture</h3><p>Engineered MaSanté, Blogger &amp; Actuality, and BankServices with layered REST APIs, Prisma, and PostgreSQL.</p><span className="timeline-detail">REACT · NODE.JS · POSTGRESQL</span></div><span className="timeline-status">COMPLETED</span></article>
+            <article data-scroll="left" data-scroll-delay="3"><span className="timeline-year">2024</span><span className="timeline-marker" /><div><h3>Bachelor&apos;s in Computer Science</h3><p>Built the foundations in computing and software development.</p><span className="timeline-detail">TIARET, ALGERIA</span></div><span className="timeline-status">COMPLETED</span></article>
           </div>
         </div>
       </section>

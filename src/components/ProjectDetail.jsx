@@ -336,8 +336,11 @@ export default function ProjectDetail() {
                       <a
                         className="button-primary"
                         href={project.links.live}
-                        target="_blank"
-                        rel="noreferrer"
+                        target={project.links.live === '#' ? undefined : '_blank'}
+                        rel={project.links.live === '#' ? undefined : 'noreferrer'}
+                        onClick={event => {
+                          if (project.links.live === '#') event.preventDefault()
+                        }}
                         onPointerMove={updateMagneticEffect}
                         onPointerLeave={resetMagneticEffect}
                       >
@@ -348,8 +351,11 @@ export default function ProjectDetail() {
                       <a
                         className="button-secondary"
                         href={project.links.github}
-                        target="_blank"
-                        rel="noreferrer"
+                        target={project.links.github === '#' ? undefined : '_blank'}
+                        rel={project.links.github === '#' ? undefined : 'noreferrer'}
+                        onClick={event => {
+                          if (project.links.github === '#') event.preventDefault()
+                        }}
                         onPointerMove={updateMagneticEffect}
                         onPointerLeave={resetMagneticEffect}
                       >
